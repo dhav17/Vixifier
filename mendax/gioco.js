@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const $ = s => document.querySelector(s), T = Tavolo, Z = V.Z, { esc, icona, cartaH, ditaH, scrivi } = T, suona = Suoni.suona;
-  G.VERS = 3; G.ONLINE = !!window.Rete;
+  G.VERS = 4; G.ONLINE = !!window.Rete;
   const LINK = 'https://dhav17.github.io/Vixifier/mendax/';
 
   // ---------- memoria: resta sul telefono, e se non c'è si gioca lo stesso ----------
