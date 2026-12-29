@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const $ = s => document.querySelector(s), T = Tavolo, Z = V.Z, { esc, icona, cartaH, ditaH, scrivi } = T, suona = Suoni.suona;
-  G.VERS = 4; G.ONLINE = !!window.Rete;
+  G.VERS = 5; G.ONLINE = !!window.Rete;
   const LINK = 'https://dhav17.github.io/Vixifier/mendax/';
 
   // ---------- memoria: resta sul telefono, e se non c'è si gioca lo stesso ----------
@@ -163,19 +163,20 @@
   tela.addEventListener('pointerdown', e => { giu = true; const [x, y] = punto(e); if (modo === 'tavolo') { T.punta(x, y, true); return; } if (modo === 'casa' || modo === 'finale') { guarda(x, y); const vy = y / Z.u - Z.my; if (vy > -20 && vy < 120 && Math.abs(x / Z.u - Z.cx) < 150) stuzzica(); } });
   addEventListener('pointermove', e => { const [x, y] = punto(e); if (modo === 'casa' || modo === 'finale') guarda(x, y); else if (giu && modo === 'tavolo') T.punta(x, y, false); }); addEventListener('pointerup', () => { giu = false; }); addEventListener('pointercancel', () => { giu = false; });
   let stuzz = 0; const stuzzica = () => { if (stuzz) return; stuzz = 1; Z.vel = 9; Z.apT = 74; Z.occ.iraT = 1; suona('apre'); setTimeout(() => { Z.vel = 70; Z.apT = -6; Z.scossa = 8; suona('morso'); T.vibra(60); }, 620); setTimeout(() => { Z.vel = 8; Z.apT = 10; Z.occ.iraT = .25; stuzz = 0; Suoni.voce('mendax', 4, 1); Z.mastica = .5; }, 1250); };
-  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#velo').classList.contains('su')) { G.chiudiFoglio(); return; } if (modo !== 'tavolo') return; if (e.key === 'ArrowLeft') T.tasto(-1); if (e.key === 'ArrowRight') T.tasto(1); });
+  addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') { e.target.blur(); const b = document.querySelector('.foglio .b.si'); if (b) b.click(); return; } if (e.key === 'Escape' && $('#velo').classList.contains('su')) { G.chiudiFoglio(); return; } if (modo !== 'tavolo') return; if (e.key === 'ArrowLeft') T.tasto(-1); if (e.key === 'ArrowRight') T.tasto(1); });
 
   // ---------- il tempo ----------
   setInterval(() => { if (!S || modo !== 'tavolo' || fermoDa || !banco()) return; if (S.modo === 'amici' && window.Amici && !Amici.possoContare()) return; const c = R.passo(S, Date.now()); if (G.dopoPasso) G.dopoPasso(S); if (c) G.cambia(); }, 120);
   let prima = 0; const giro = t => { requestAnimationFrame(giro); const dt = Math.min(.05, (t - prima) / 1000 || .016); prima = t; if (!pronto) return; V.passo(dt); T.ogni(); V.disegna(); };
   document.addEventListener('visibilitychange', () => { if (!S || S.modo !== 'solo' || modo !== 'tavolo') return; if (document.hidden) { if (!fermoDa) fermoDa = Date.now(); } else if (!$('#velo').classList.contains('su')) riprendiTempo(); });
-  let rm = 0; const rimisura = () => { clearTimeout(rm); rm = setTimeout(() => { T.misura(); if (modo === 'casa' || modo === 'sala') scenaCasa(); if (modo === 'finale') G.sopraTitolo(); }, 60); }; addEventListener('resize', rimisura); addEventListener('orientationchange', rimisura);
+  // mentre si scrive il nome la tastiera si mangia mezzo schermo: non si rimpicciolisce tutto
+  let rm = 0; const rimisura = () => { clearTimeout(rm); const a = document.activeElement; if (a && a.tagName === 'INPUT' && innerWidth === Z.larga) return; Z.larga = innerWidth; rm = setTimeout(() => { T.misura(); if (modo === 'casa' || modo === 'sala') scenaCasa(); if (modo === 'finale') G.sopraTitolo(); }, 60); }; addEventListener('resize', rimisura); addEventListener('orientationchange', rimisura); addEventListener('focusout', () => setTimeout(rimisura, 250));
 
   // se in rete c'è una versione più nuova, la pagina si ricarica da sola (solo dalla prima schermata)
   const aggiornata = async () => { try { const n = +(await (await fetch('versione.txt?t=' + Date.now(), { cache: 'no-store' })).text()); if (n > G.VERS && modo === 'casa' && !location.search.includes('v=' + n)) location.replace(location.pathname + '?v=' + n + location.hash); } catch { } };
   let pronto = false;
   G.avvia = async () => {
-    T.misuraPrima = true; await V.avvia(tela, DATI); V.misura(innerWidth, innerHeight); T.misura(); applicaOpz(); try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch { } pronto = true; $('#carica').remove(); requestAnimationFrame(giro); G.casa(); T.misura(); scenaCasa(); if (G.ONLINE) { Amici.rientra(); aggiornata(); }
+    T.misuraPrima = true; Z.larga = innerWidth; await V.avvia(tela, DATI); V.misura(innerWidth, innerHeight); T.misura(); applicaOpz(); try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch { } pronto = true; $('#carica').remove(); requestAnimationFrame(giro); G.casa(); T.misura(); scenaCasa(); if (G.ONLINE) { Amici.rientra(); aggiornata(); }
   };
   G.fermo = () => fermoDa; G.metti = (st, m) => { S = st; modo = m; };
 })(window.G = {});

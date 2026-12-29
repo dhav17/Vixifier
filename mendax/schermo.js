@@ -8,7 +8,7 @@
   const IC = 'spioncino,clessidra,piombo,piuma,dado,carta,chiodo,pupazzo,manette,guanto,fumo,soldo,scommessa,salvagente,catena,contratto,fiammifero,dente,spugna,gettone,lingua,ancora,piena,incudine,campana,tredici,rete,secchio,zampa,boomerang,tasca,gazza,martelletto,stoppino,pomodoro,uovo,torta,cuore,fulmine,ragno,fantasma,ruota,bolla,candela,spenta'.split(',');
   const icona = k => `<i class="i" style="--n:${IC.indexOf(k)}"></i>`;
   const cartaH = (c, cl = '') => c ? `<i class="c ${cl}" style="--x:${c.v - 1};--y:${c.s}"></i>` : `<i class="c dorso ${cl}"></i>`;
-  const ditaH = (n, max) => `<span class="dita" role="img" aria-label="${n} dita su ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? '' : 'no'}"></i>`).join('')}</span>`;
+  const ditaH = (n, max) => `<span class="dita" role="img" aria-label="${n} ${n === 1 ? 'dito' : 'dita'} su ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? '' : 'no'}"></i>`).join('')}</span>`;
   const scrivi = (q, h) => { const e = typeof q === 'string' ? $(q) : q; if (!e || e._h === h) return false; e._h = h; e.innerHTML = h; return true; };
   const COL = { rosso: 'rosso', viola: 'viola', verde: 'verde', oro: 'oro' };
   Object.assign(T, { esc, icona, cartaH, ditaH, scrivi });

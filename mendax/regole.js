@@ -326,8 +326,10 @@
 
   const finita = (S, ora) => {
     const l = vivi(S), io = S.modo === 'solo' && S.gioc.find(g => !g.bot);
-    if (l.length > 1 && !(io && io.fuori)) return false;
-    S.vince = io ? (io.fuori ? 'bocca' : io.id) : (l[0] || {}).id;
+    const soli = S.modo === 'amici' && S.gioc.some(g => !g.bot) && !l.some(g => !g.bot);      // sono rimaste solo creature: inutile farle guardare a tutti
+    if (l.length > 1 && !(io && io.fuori) && !soli) return false;
+    S.vince = io ? (io.fuori ? 'bocca' : io.id) : (R.classifica(S)[0] || {}).id;
+    if (!io && chi(S, S.vince)) chi(S, S.vince).vinte = (chi(S, S.vince).vinte || 0) + 1;
     S.pena = null;
     evento(S, 'fine', { a: S.vince });
     fase(S, 'fine', ora, 0);
@@ -617,9 +619,9 @@
     ['passate', 'Lingua biforcuta', n => `${n} ${n === 1 ? 'carta falsa mai scoperta' : 'carte false mai scoperte'}`, 'lingua'],
     ['prese', 'Il segugio', n => `${n} ${n === 1 ? 'bugiardo scoperto' : 'bugiardi scoperti'}`, 'spioncino'],
     ['torti', 'Dito facile', n => `${n} ${n === 1 ? 'accusa sbagliata' : 'accuse sbagliate'}`, 'campana'],
-    ['denti', 'Il dentista', n => `${n} denti premuti`, 'dente'],
+    ['denti', 'Il dentista', n => `${n} ${n === 1 ? 'dente premuto' : 'denti premuti'}`, 'dente'],
     ['scoperto', 'Il pessimo attore', n => `scoperto ${n} ${n === 1 ? 'volta' : 'volte'}`, 'pupazzo'],
-    ['veri', 'Il santo', n => `${n} giocate sincere`, 'candela'],
+    ['veri', 'Il santo', n => `${n} ${n === 1 ? 'giocata sincera' : 'giocate sincere'}`, 'candela'],
     ['colpi', 'Il bersaglio', n => `colpito ${n} ${n === 1 ? 'volta' : 'volte'}`, 'pomodoro'],
     ['fintisuss', 'Il fantasma dispettoso', n => `${n} ${n === 1 ? 'consiglio falso' : 'consigli falsi'}`, 'fantasma'],
   ];
@@ -638,7 +640,7 @@
   };
   // il banco passa a un altro telefono, che ha un orologio diverso
   R.sposta = (S, d) => { for (const k of ['t0', 'scade', 'sblocco']) if (S[k]) S[k] += d; if (S.ultima) S.ultima.ora += d; for (const p of S.piani || []) p.ora += d; };
-  R.classifica = S => [...vivi(S).map(g => g.id), ...[...(S.ordine || [])].reverse()].map(id => chi(S, id)).filter(Boolean);
+  R.classifica = S => [...vivi(S).sort((a, b) => b.dita - a.dita || b.mano.length - a.mano.length).map(g => g.id), ...[...(S.ordine || [])].reverse()].map(id => chi(S, id)).filter(Boolean);
 
   // chi torna riprende il suo posto, anche a metà del suo turno
   R.riprende = (S, id, ora) => {

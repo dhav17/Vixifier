@@ -19,7 +19,7 @@
       rum = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = rum.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       if (A.conMusica) A.musica(stato || 'casa');
     }
-    if (ac.state === 'suspended') ac.resume().catch(() => { });
+    if (ac.state !== 'running') ac.resume().catch(() => { });
   };
   const ora = () => ac.currentTime;
   // una nota: frequenza, quando, durata, forma, volume, frequenza d'arrivo
