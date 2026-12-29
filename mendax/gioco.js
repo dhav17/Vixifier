@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   const $ = s => document.querySelector(s), T = Tavolo, Z = V.Z, { esc, icona, cartaH, ditaH, scrivi } = T, suona = Suoni.suona;
-  G.VERS = 2; G.ONLINE = !!window.Rete;
+  G.VERS = 3; G.ONLINE = !!window.Rete;
   const LINK = 'https://dhav17.github.io/Vixifier/mendax/';
 
   // ---------- memoria: resta sul telefono, e se non c'è si gioca lo stesso ----------
@@ -34,15 +34,18 @@
   G.mostraMira = i => { if (S && S.modo === 'amici') Amici.effimero({ t: 'mira', x: i }); };
 
   // ---------- fogli: finestre che si aprono sopra. Da soli il gioco intanto si ferma ----------
-  G.foglio = (h, basso) => { const v = $('#velo'); v.classList.toggle('basso', !!basso); v.innerHTML = `<div class="foglio" role="dialog" aria-modal="true">${h}</div>`; v.classList.add('su'); const f = v.firstElementChild; f.classList.toggle('lungo', f.scrollHeight > f.clientHeight + 4); if (S && S.modo === 'solo' && modo === 'tavolo' && !fermoDa) fermoDa = Date.now(); suona('tocca'); };
+  // il tasto «indietro» del telefono non butta fuori dal gioco: chiude il foglio aperto, oppure chiede se si vuole uscire
+  const guardia = () => { try { if (!(history.state && history.state.mx)) history.pushState({ mx: 1 }, '', location.href); } catch { } };
+  addEventListener('popstate', () => { const su = $('#velo').classList.contains('su'); if (modo === 'casa' && !su) return; guardia(); if (su) return G.chiudiFoglio(); if (modo === 'tavolo' || modo === 'sala') G.AZ.abbandona(); else G.casa(); });
+  G.foglio = (h, basso) => { guardia(); const v = $('#velo'); v.classList.toggle('basso', !!basso); v.innerHTML = `<div class="foglio" role="dialog" aria-modal="true">${h}</div>`; v.classList.add('su'); const f = v.firstElementChild; f.classList.toggle('lungo', f.scrollHeight > f.clientHeight + 4); if (S && S.modo === 'solo' && modo === 'tavolo' && !fermoDa) fermoDa = Date.now(); suona('tocca'); };
   G.chiudiFoglio = () => { const v = $('#velo'); if (!v.classList.contains('su')) return; v.classList.remove('su'); v.innerHTML = ''; riprendiTempo(); };
   const riprendiTempo = () => { if (fermoDa && S) R.sposta(S, Date.now() - fermoDa); fermoDa = 0; };
 
   // ---------- schermate ----------
-  const mostra = G.mostra = id => { for (const s of ['casa', 'sala', 'premio', 'finale']) $('#' + s).classList.toggle('su', s === id); $('#alto').hidden = !(id === null); if (id !== null) T.chiudi(); };
+  const mostra = G.mostra = id => { if (id !== 'casa') guardia(); for (const s of ['casa', 'sala', 'premio', 'finale']) $('#' + s).classList.toggle('su', s === id); $('#alto').hidden = !(id === null); if (id !== null) T.chiudi(); };
   const scenaCasa = () => { Object.assign(Z, { cre: [], fame: 'rosso', bagT: 1, buioT: 0, linguaT: 0, facciaT: 1, fisso: false }); Z.denti = { n: 8, off: [], offT: [], mira: -1, sicuri: [], v: true, k: -1, rotti: [] }; Z.sfondo = V.LUCI.rosso; Z.mano.vT = 0; Z.apT = 10; Z.occ.iraT = .25; Z.occ.suT = .1; Z.occ.giuT = 0; Z.occ.strettaT = 1; Z.vel = 8; const u = T.u; Z.myT = Math.round(Math.max(200 * u / Z.u + 70, Math.min(Z.H * .53, Z.H - 250 * u / Z.u))); Z.my = Z.myT; };
   G.casa = () => {
-    if (S && S.modo === 'amici' && window.Amici) Amici.esci(); S = null; G.permesso = null; modo = 'casa'; fermoDa = 0; T.chiudi(); $('#guida').hidden = $('#salta').hidden = true; mostra('casa'); scenaCasa(); Suoni.musica('casa');
+    if (S && S.modo === 'amici' && window.Amici) Amici.esci(); S = null; G.permesso = null; modo = 'casa'; fermoDa = 0; $('#velo').classList.remove('su'); $('#velo').innerHTML = ''; T.chiudi(); $('#guida').hidden = $('#salta').hidden = true; mostra('casa'); scenaCasa(); Suoni.musica('casa');
     const sal = mem.g('notte'), invito = G.ONLINE && location.hash.length > 8, n = Math.min(PRO.notte, 4), sc = Math.min(mem.g('scelta', n), n);
     scrivi('#casa', `<div><img class="logo" src="logo.png" alt="Mendax"><p class="motto">${invito ? 'Ti aspettano al tavolo!' : 'La Bocca ha fame. Tu sai mentire?'}</p></div><div class="menu">
       ${invito ? '<button class="b si" data-az="amici">Entra al tavolo<small>scrivi il nome e sei dentro</small></button>' : ''}
@@ -69,7 +72,7 @@
   const presenta = () => {
     const t = R.TAVOLI[N.tavolo]; S = null; modo = 'premio'; mostra('premio'); scenaCasa(); Z.sfondo = V.LUCI[SFONDI[N.tavolo]]; Z.fame = null; Z.bagT = .5; Z.apT = 4; Z.denti.n = t.denti; Suoni.musica(t.duello ? 'duello' : 'tavolo'); suona('tavolo'); if (t.duello) return svela();
     // le creature si mettono a sedere: stessa disposizione del tavolo vero
-    const n = t.chi.length, u = T.u; Z.myT = Z.my = Math.round(Math.min(340, Z.H - 250 * u / Z.u)); Z.cre = t.chi.map((k, i) => { const c = V.creatura(k, k); c.xT = c.x = Math.round(n === 2 ? Z.W * (.28 + .44 * i) : Z.W * (i + .5) / n); c.y = Z.myT - 118; c.fino = Z.myT - 96; c.K = 0; c.KT = 1; c.carte = 0; c.abbassa = 1; setTimeout(() => { c.abbT = 0; c.salto = .8; Suoni.voce(k, 3); }, 350 + i * 420); return c; });
+    const n = t.chi.length, u = T.u; Z.myT = Z.my = Math.round(Math.min(340, Z.H - 250 * u / Z.u)); Z.cre = t.chi.map((k, i) => { const c = V.creatura(k, k); c.xT = c.x = Math.round(n === 2 ? Z.W * (.28 + .44 * i) : Z.W * (i + .5) / n); c.y = Z.myT - 118; c.fino = Z.myT - (Z.W > 405 ? 44 : 96); c.K = 0; c.KT = 1; c.carte = 0; c.abbassa = 1; setTimeout(() => { c.abbT = 0; c.salto = .8; Suoni.voce(k, 3); }, 350 + i * 420); return c; });
     $('#premio').classList.add('intro'); scrivi('#premio', `<div class="cima"><h2>${t.n}</h2><p style="color:var(--sabbia);font-size:calc(var(--u)*21)">Tavolo ${N.tavolo + 1} di 3${N.notte ? ` · Notte ${N.notte + 1}` : ''}</p></div><div class="testo"><h3>${t.chi.map(k => R.CRE[k].n).join(', ').replace(/, ([^,]*)$/, ' e $1')}</h3><p>${t.chi.map(k => PRO.tic[k] ? `${R.CRE[k].n}: ${R.CRE[k].spia.replace('Quando mente ', '').replace(/\.$/, '')}` : null).filter(Boolean).join('. ') || ['Ognuno ha un tic quando mente. Guardali bene.', 'Hanno un dito solo: al primo morso sono fuori.', 'Sono furbi, e i loro tic a volte ingannano.'][N.tavolo]}</p><button class="b si" data-az="siediti" style="margin-top:calc(var(--u)*12)">Siediti<small>${N.dita} ${N.dita === 1 ? 'dito' : 'dita'}, ${N.ogg.length} ${N.ogg.length === 1 ? 'oggetto' : 'oggetti'}</small></button></div>`);
   };
   G.siediti = () => {
@@ -143,7 +146,7 @@
     casa: G.casa, solo: () => { G.chiudiFoglio(); G.solo(); }, riprendi: G.riprendi, siediti: G.siediti, svela: () => G.svela(), prendi: G.prendi, avantiTavolo: G.avantiTavolo, menu: G.menu, regole: () => { G.regole(); }, taccuino: G.taccuino, mani: G.mani, chiudi: G.chiudiFoglio,
     notte: d => { mem.s('scelta', Math.max(0, Math.min(4, PRO.notte, Math.min(mem.g('scelta', PRO.notte), PRO.notte) + +d))); G.casa(); }, mano: k => { PRO.mano = k; salvaPro(); suona('osso'); G.mani(); }, opz: k => { G.opz[k] = !G.opz[k]; mem.s('opz', G.opz); applicaOpz(); G.menu(); },
     impara: () => { G.chiudiFoglio(); mem.s('imparato', 1); Guida.apri(); }, saltaPrima: () => { mem.s('imparato', 1); G.chiudiFoglio(); G.solo(); },
-    abbandona: () => { if (S && S.modo === 'solo') G.foglio(`<h2>Esci?</h2><p>${S.guida ? 'Puoi rifare la prova quando vuoi.' : 'La notte resta salvata: riparti dall’inizio di questo tavolo.'}</p><div class="due"><button class="b piano" data-az="menu">Resta</button><button class="b acc" data-az="casa">Esci</button></div>`); else G.foglio(`<h2>Lasci il tavolo?</h2><p>Al posto tuo giocherà una creatura. Con lo stesso link puoi rientrare.</p><div class="due"><button class="b piano" data-az="chiudi">Resta</button><button class="b acc" data-az="casa">Lascia</button></div>`); },
+    abbandona: () => { if (S && S.modo === 'solo') G.foglio(`<h2>Esci?</h2><p>${S.guida ? 'Puoi rifare la prova quando vuoi.' : 'La notte resta salvata: riparti dall’inizio di questo tavolo.'}</p><div class="due"><button class="b piano" data-az="menu">Resta</button><button class="b acc" data-az="casa">Esci</button></div>`); else G.foglio(`<h2>Lasci il tavolo?</h2><p>${modo === 'sala' ? 'La partita non è ancora cominciata.' : 'Al posto tuo giocherà una creatura.'} Con lo stesso link puoi rientrare.</p><div class="due"><button class="b piano" data-az="chiudi">Resta</button><button class="b acc" data-az="casa">Lascia</button></div>`); },
     amici: () => { if (G.ONLINE) return Amici.apri(); G.foglio(`<h2>Con gli amici</h2><p>Per giocare ognuno dal suo telefono serve la versione online: qui dentro i telefoni non possono parlarsi.</p><p><a href="${LINK}" target="_blank" rel="noopener">Apri Mendax online</a></p><p class="g">Crei il tavolo, mandi il link su WhatsApp e siete dentro.</p><button class="b piano" data-az="chiudi">Chiudi</button>`); },
     tira: k => G.tira(k), tiraA: (k, id) => { G.chiudiFoglio(); G.tira(k, id); },
   };

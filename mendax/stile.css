@@ -109,6 +109,9 @@ b, h3 { font-weight: 400 }
 
 .sporco { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 15; pointer-events: none; image-rendering: pixelated; transition: transform 2.8s cubic-bezier(.6, 0, .9, .6) .5s, opacity 1.2s 2s } .sporco.giu { transform: translateY(24%); opacity: 0 }
 
+#gira { display: none; position: fixed; inset: 0; z-index: 99; place-items: center; text-align: center; padding: 24px; background: var(--nero); color: var(--oro); font-size: 26px }
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { #gira { display: grid } }
+
 /* schermate intere */
 .sch { position: absolute; inset: 0; z-index: 12; display: none; flex-direction: column; align-items: center; padding: calc(var(--u) * 14 + var(--su)) calc((100% - var(--u) * 366) / 2) calc(var(--u) * 12 + var(--giu)); text-align: center; overflow-y: auto; overscroll-behavior: contain } .sch.su { display: flex }
 #casa { justify-content: space-between; background: linear-gradient(#0504078c, transparent 30%, transparent 58%, #050407e0 78%); overflow: hidden } #casa .logo { width: calc(var(--u) * 340); image-rendering: pixelated; margin-top: calc(var(--u) * 8) } #casa .motto { font-size: calc(var(--u) * 21); color: var(--sabbia); margin-top: calc(var(--u) * 2); text-shadow: 0 0 calc(var(--u) * 5) #000, 0 0 calc(var(--u) * 5) #000 }
