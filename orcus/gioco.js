@@ -1,7 +1,7 @@
 /* ORCUS, il gioco da soli: la casa, i cerchi, le sfide, Virgilio che spiega giocando. */
 (function (G) {
   'use strict';
-  const { $, metti, esc, imb } = T, suona = (...a) => Suoni.suona(...a); G.VERS = 1;
+  const { $, metti, esc, imb } = T, suona = (...a) => Suoni.suona(...a); G.VERS = 2;
   G.mem = { g: (k, d = null) => { try { const v = localStorage.getItem('orcus_' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, s: (k, v) => { try { localStorage.setItem('orcus_' + k, JSON.stringify(v)); } catch { } } };
   const pro = G.pro = Object.assign({ aperti: 0, dita: {}, visti: {}, corsa: null, record: 0, vinte: 0 }, G.mem.g('pro', {})), salva = () => G.mem.s('pro', pro); G.salva = salva; let S = null, orol = 0, corsa = null, modo = '';
   G.modo = () => modo; G.tavolo = () => { modo = 'tavolo'; }; const sch = G.sch = id => { modo = id || modo; for (const e of document.querySelectorAll('.sch')) e.classList.toggle('on', e.id === id); if (id) $('#' + id).scrollTop = 0; };
@@ -87,7 +87,7 @@
   G.avvia = async () => {
     T.vibrazione = G.mem.g('vibra', true); Suoni.accendi(G.mem.g('suoni', true)); Suoni.musicaAccesa(G.mem.g('musica', true)); const ok = V.avvia($('#tela')); if (!ok) document.body.classList.add('senzaGl'); T.misura(); const l = ['orcus', 'pozzo', 'zanna0', 'zanna1', 'zanna2', 'zanna3', 'mano3', 'mano2', 'mano1', 'artiglio', pro.corsa && !pro.corsa.inf ? R.CERCHI[pro.corsa.ci].sfide[pro.corsa.k] : 'caronte']; let n = 0; const c = $('#carica i'), passo = () => { n++; c.style.setProperty('--c', n / (l.length + 4)); };
     const img = ['carta', 'dorso', 's_cuore', 's_occhio', 's_teschio', 's_jolly', 'b_cuore', 'b_occhio', 'b_teschio', 'dito', 'sangue0', 'sangue1', 'sangue2'].map(f => new Promise(si => { const i = new Image(); i.onload = i.onerror = si; i.src = V.base + f + '.webp'; })); await Promise.race([Promise.all([...l.map(k => V.prendi(k).then(passo)), Promise.all(img).then(passo), ...['900 20px Bod', 'italic 900 20px Bod', '20px Fell', 'italic 20px Fell'].map(f => document.fonts.load(f).catch(() => { }).then(passo))]), new Promise(si => setTimeout(si, 12000))]);
-    T.misura(); $('#carica').classList.add('via'); setTimeout(() => $('#carica').remove(), 600); if (window.Amici && Amici.invito()) { G.casa(); if (!Amici.rientra()) Amici.apri(); } else G.casa(); setTimeout(() => V.prendi(R.CERCHI[Math.min(pro.aperti, 4)].sfide[0]), 1500);
+    T.misura(); $('#carica').classList.add('via'); setTimeout(() => $('#carica').remove(), 600); if (window.Amici && Amici.invito()) { G.casa(); if (!await Amici.rientra()) Amici.apri(); } else G.casa(); setTimeout(() => V.prendi(R.CERCHI[Math.min(pro.aperti, 4)].sfide[0]), 1500);
   };
   let rid = 0; addEventListener('resize', () => { clearTimeout(rid); rid = setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'INPUT') return; T.misura(); if (modo === 'carta') zonaCarta(); }, 90); });
 })(window.G = {});
