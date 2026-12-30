@@ -1,0 +1,9 @@
+ORCUS, di chi sono le cose che vedi e senti
+
+Incisioni: Gustave Doré, tavole per l'Inferno di Dante (1861), nel pubblico dominio. Scansioni del Project Gutenberg.
+Versi: Dante Alighieri, Inferno.
+La Bocca, le zanne, le mani, le carte e i simboli sono stati scolpiti e tirati in incisione apposta per questo gioco.
+Musica: il tema del «Dies irae», canto del Duecento, nel pubblico dominio. Coro, rumori e musica sono generati apposta per questo gioco.
+Voce: sintesi vocale Piper, voce «riccardo_fasol» (letture LibriVox, raccolta M-AILABS), trasformata per ogni mostro.
+Caratteri: Bodoni Moda, Copyright 2020 The Bodoni Moda Project Authors. IM FELL English, Copyright 2007 Igino Marini. Tutti e due con licenza SIL Open Font License 1.1 (https://openfontlicense.org), ridotti ai soli segni usati.
+Codice di altri: MQTT.js (licenza MIT, https://github.com/mqttjs/MQTT.js), QR Code Generator di Kazuhiko Arase (licenza MIT).

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Orcus</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Gioco di bugie e carte: da soli, o con gli amici ognuno dal suo telefono.">
+<meta property="og:title" content="Orcus">
+<meta property="og:description" content="Chi mente mette la mano nella Bocca. Tocca per sederti al tavolo.">
+<meta property="og:url" content="https://dhav17.github.io/Vixifier/orcus/">
+<meta property="og:image" content="https://dhav17.github.io/Vixifier/orcus/copertina.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080606">
+<link rel="stylesheet" href="stile.css?v=1">
+</head>
+<body>
+<div id="palco">
+  <canvas id="tela" aria-hidden="true"></canvas>
+  <main id="tavolo" hidden>
+    <div id="insegna"></div>
+    <div id="fila"></div>
+    <div id="lui"></div>
+    <div id="mezzo" aria-live="polite"></div>
+    <div id="date" aria-hidden="true"></div>
+    <div id="mano"></div>
+    <div id="tasti"></div>
+  </main>
+  <div id="fossa" hidden></div>
+  <div id="voglia" aria-live="polite"></div>
+  <div id="svela" aria-live="polite"></div>
+  <div id="virgilio" role="status"></div>
+  <div id="grido" aria-live="assertive"></div>
+  <header id="alto" hidden></header>
+  <section class="sch" id="casa"></section>
+  <section class="sch" id="carta"></section>
+  <section class="sch" id="sala"></section>
+  <section class="sch" id="finale"></section>
+  <div id="velo"></div>
+  <div id="avviso" role="status"></div>
+  <div id="sangue" aria-hidden="true"></div>
+  <div id="gira"><b>Gira il telefono</b><span>Orcus si gioca in piedi.</span></div>
+  <div id="carica"><b>ORCUS</b><i></i></div>
+</div>
+<script src="regole.js?v=1"></script>
+<script src="testi.js?v=1"></script>
+<script src="suoni.js?v=1"></script>
+<script src="vivo.js?v=1"></script>
+<script src="rete.js?v=1"></script>
+<script src="tavolo.js?v=1"></script>
+<script src="gioco.js?v=1"></script>
+<script src="amici.js?v=1"></script>
+<script src="avvio.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* ORCUS. Tre inchiostri: nero, osso, sangue. Bodoni per gridare, Fell per raccontare. */
+@font-face { font-family: Bod; font-weight: 900; src: url("bodoni.woff2?v=1") format("woff2"); font-display: block }
+@font-face { font-family: Bod; font-weight: 900; font-style: italic; src: url("bodoni-corsivo.woff2?v=1") format("woff2"); font-display: block }
+@font-face { font-family: Fell; src: url("fell.woff2?v=1") format("woff2"); font-display: block }
+@font-face { font-family: Fell; font-style: italic; src: url("fell-corsivo.woff2?v=1") format("woff2"); font-display: block }
+:root { --n: #080606; --o: #eee3cb; --o2: #b9ae98; --o3: #7d7466; --r: #b81d26; --r2: #e2423f; --u: 1px; --su: env(safe-area-inset-top, 0px); --giu: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent }
+html, body { height: 100%; background: var(--n); overscroll-behavior: none; overflow: hidden }
+body { color: var(--o); font: calc(var(--u) * 19)/1.22 Fell, Georgia, serif; -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100% }
+[hidden] { display: none !important }
+#palco { position: fixed; inset: 0; overflow: hidden; touch-action: manipulation }
+#tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation }
+button:focus-visible { outline: 2px solid var(--r2); outline-offset: 3px }
+img { display: block; -webkit-user-drag: none; pointer-events: none }
+.bod, h1, h2, .b { font-family: Bod, "Bodoni 72", Didot, serif; font-weight: 900 }
+.r { color: var(--r2) }
+
+/* pulsanti: una lastra di inchiostro */
+.b { display: grid; place-content: center; justify-items: center; min-height: calc(var(--u) * 64); padding: calc(var(--u) * 6) calc(var(--u) * 14); font-size: calc(var(--u) * 27); line-height: 1.02; letter-spacing: .2px; border: calc(var(--u) * 1.6) solid #eee3cb8c; background: #080606c4; color: var(--o); transition: transform .09s, background .15s, border-color .15s, opacity .2s; text-align: center }
+.b small { font: italic calc(var(--u) * 16)/1.1 Fell, serif; letter-spacing: 0; opacity: .82; margin-top: calc(var(--u) * 3) }
+.b:active { transform: scale(.965) }
+.b.p { background: var(--r); border-color: var(--r); color: #fbf2df }
+.b.o { background: var(--o); border-color: var(--o); color: #14100e }
+.b.g { font-style: italic; font-size: calc(var(--u) * 31) }
+.b:disabled { opacity: .42; background: #080606c4; color: var(--o); border-color: #eee3cb55; cursor: default; transform: none }
+.b.batte { animation: batte 1.15s infinite }
+@keyframes batte { 0%, 60%, 100% { box-shadow: 0 0 0 0 #b81d2600 } 22% { box-shadow: 0 0 0 calc(var(--u) * 7) #b81d2655 } }
+
+/* in alto */
+#alto { position: absolute; left: 0; right: 0; top: var(--su); height: calc(var(--u) * 46); display: flex; justify-content: space-between; align-items: center; padding: 0 calc(var(--u) * 10); pointer-events: none; z-index: 20 }
+#alto button { pointer-events: auto; width: calc(var(--u) * 46); height: calc(var(--u) * 46); display: grid; place-items: center; color: var(--o2) }
+#alto svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); display: block }
+#dita { display: flex; gap: calc(var(--u) * 5); align-items: center; min-width: calc(var(--u) * 46); justify-content: flex-end; padding-right: calc(var(--u) * 6) }
+.dito { width: calc(var(--u) * 9); height: calc(var(--u) * 39); background: url("img/dito.webp?v=1") center/contain no-repeat; transition: opacity .5s, transform .5s, filter .5s }
+.dito.no { opacity: .22; filter: brightness(.5); transform: translateY(calc(var(--u) * 5)) rotate(14deg) }
+.dito.via { animation: via .9s forwards }
+@keyframes via { 0% { transform: scale(1.7); filter: sepia(1) saturate(9) hue-rotate(-42deg) } 100% { transform: translateY(calc(var(--u) * 5)) rotate(14deg); opacity: .22; filter: brightness(.5) } }
+
+/* tavolo */
+#tavolo { position: absolute; inset: 0; transition: opacity .35s; background: linear-gradient(#080606d9, #08060600 calc(var(--su) + var(--u) * 104 + var(--fila, 0px))) }
+#tavolo.via { opacity: 0; pointer-events: none }
+#insegna { position: absolute; top: calc(var(--su) + var(--u) * 7); left: calc(var(--u) * 56); right: calc(var(--u) * 56); height: calc(var(--u) * 34); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 7); white-space: nowrap; text-shadow: 0 0 6px var(--n), 0 0 14px var(--n) }
+#insegna b { font: 900 calc(var(--u) * 25)/1 Bod, serif; color: var(--r2) }
+#insegna img { height: calc(var(--u) * 30) }
+#lui { position: absolute; top: calc(var(--su) + var(--u) * 46 + var(--fila, 0px)); left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 9); white-space: nowrap; text-shadow: 0 0 5px var(--n), 0 0 12px var(--n); font-size: calc(var(--u) * 18) }
+#lui b { font: 900 calc(var(--u) * 21)/1 Bod, serif }
+#lui .dorsi { display: flex; gap: calc(var(--u) * 2.500) }
+#lui .dorsi i { width: calc(var(--u) * 9); height: calc(var(--u) * 14); background: var(--o2); box-shadow: 0 0 0 1px var(--n) }
+#lui .dorsi i.no { opacity: .22 }
+#lui .vite { display: flex; gap: calc(var(--u) * 3) }
+#lui .vite i { width: calc(var(--u) * 6); height: calc(var(--u) * 26); background: url("img/dito.webp?v=1") center/contain no-repeat }
+#lui .vite i.no { opacity: .2 }
+#lui em { font-size: calc(var(--u) * 19) }
+#lui em.s { color: var(--r2) }
+
+#mezzo { position: absolute; left: calc(var(--u) * 10); right: calc(var(--u) * 10); bottom: calc(var(--giu) + var(--u) * 299); height: calc(var(--u) * 74); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; text-shadow: 0 0 6px var(--n), 0 0 16px var(--n), 0 0 26px var(--n); pointer-events: none }
+#mezzo { transition: opacity .2s } #mezzo.zitto { opacity: 0 }
+#mezzo .d { font: italic 900 calc(var(--u) * 47)/1 Bod, serif; letter-spacing: -.02em; white-space: nowrap; animation: dice .28s cubic-bezier(.2, 1.7, .4, 1) }
+#mezzo .d.lungo { font-size: calc(var(--u) * 41) }
+#mezzo .t { font: italic 900 calc(var(--u) * 33)/1.05 Bod, serif; animation: dice .25s }
+#mezzo .q { font-size: calc(var(--u) * 20); color: var(--o2); margin-top: calc(var(--u) * 5) }
+@keyframes dice { from { transform: scale(.6) translateY(calc(var(--u) * 12)); opacity: 0 } }
+#date { position: absolute; left: 0; right: 0; bottom: calc(var(--giu) + var(--u) * 226); height: calc(var(--u) * 66); display: flex; justify-content: center; gap: calc(var(--u) * 5); pointer-events: none }
+#date i { width: calc(var(--u) * 44); height: 100%; background: url("img/dorso.webp?v=1") center/100% 100%; animation: data .34s cubic-bezier(.2, .9, .3, 1) backwards; filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 5) #000) }
+#date i:nth-child(2) { animation-delay: .07s } #date i:nth-child(3) { animation-delay: .14s }
+#date i:nth-child(odd) { rotate: -3deg } #date i:nth-child(even) { rotate: 4deg }
+#date.su i { animation-name: dataSu }
+@keyframes data { from { transform: translateY(calc(var(--u) * -150)) scale(.5) rotate(40deg); opacity: 0 } }
+@keyframes dataSu { from { transform: translateY(calc(var(--u) * 130)) scale(1.4) rotate(-20deg); opacity: 0 } }
+
+#mano { position: absolute; left: 0; right: 0; bottom: calc(var(--giu) + var(--u) * 110); height: calc(var(--u) * 102); display: flex; justify-content: center; gap: calc(var(--u) * 6) }
+.k { position: relative; width: calc(var(--u) * 67); height: calc(var(--u) * 101); background: url("img/carta.webp?v=1") center/100% 100%; display: grid; place-items: center; transition: transform .16s cubic-bezier(.2, 1.4, .4, 1), filter .25s; filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 4) #000a); flex: none }
+.k img { max-width: calc(var(--u) * 51); max-height: calc(var(--u) * 60) }
+.k.no { filter: brightness(.46) }
+.k.su { transform: translateY(calc(var(--u) * -22)); filter: drop-shadow(0 0 0 var(--r2)) drop-shadow(0 calc(var(--u) * 8) calc(var(--u) * 9) #000) }
+.k.su.no { filter: brightness(.92) drop-shadow(0 calc(var(--u) * 8) calc(var(--u) * 9) #000) }
+.k.su::after { content: ""; position: absolute; inset: calc(var(--u) * -1.500); border: calc(var(--u) * 2.500) solid var(--r2) }
+.k.arriva { animation: arriva .42s cubic-bezier(.2, 1.1, .3, 1) backwards; animation-delay: calc(var(--i) * 65ms) }
+@keyframes arriva { from { transform: translateY(calc(var(--u) * 190)) rotate(16deg); opacity: 0 } }
+#mano.ferma .k { cursor: default }
+#tasti { position: absolute; left: max(calc(var(--u) * 12), calc(50% - var(--u) * 220)); right: max(calc(var(--u) * 12), calc(50% - var(--u) * 220)); bottom: calc(var(--giu) + var(--u) * 14); height: calc(var(--u) * 82); display: flex; gap: calc(var(--u) * 10) }
+#tasti .b { flex: 1; min-height: 0; min-width: 0 }
+.orologio { position: absolute; left: 0; right: 0; top: calc(var(--u) * -8); height: calc(var(--u) * 3); background: #eee3cb22; overflow: hidden }
+.orologio i { position: absolute; inset: 0; background: var(--o); transform-origin: left; animation: scade linear forwards }
+@keyframes scade { to { transform: scaleX(0) } }
+
+/* la fila degli amici */
+#fila { position: absolute; top: calc(var(--su) + var(--u) * 47); left: calc(var(--u) * 6); right: calc(var(--u) * 6); display: flex; justify-content: center; gap: calc(var(--u) * 5) }
+#fila:empty { display: none }
+.pz { position: relative; width: calc(var(--u) * (var(--pz, 38) + 4)); text-align: center; font-size: calc(var(--u) * 14); line-height: 1.05; opacity: .74; transition: opacity .2s }
+.pz img { width: calc(var(--u) * var(--pz, 38)); height: calc(var(--u) * var(--pz, 38)); margin: 0 auto calc(var(--u) * 2); border-radius: 50%; border: calc(var(--u) * 1.500) solid #eee3cb55 }
+.pz span { display: block; overflow: hidden; white-space: nowrap; text-overflow: clip }
+.pz.on { opacity: 1 } .pz.on img { border-color: var(--r2) } .pz.fuori { opacity: .3 } .pz.fuori img { filter: grayscale(1) brightness(.6) }
+.pz u { position: absolute; right: calc(var(--u) * -1); top: calc(var(--u) * (var(--pz, 38) - 17)); min-width: calc(var(--u) * 17); height: calc(var(--u) * 17); padding: 0 calc(var(--u) * 3); background: var(--o); color: #14100e; font: 900 calc(var(--u) * 13)/calc(var(--u) * 17) Bod, serif; text-decoration: none }
+.pz .v { display: flex; justify-content: center; gap: calc(var(--u) * 2); margin-top: calc(var(--u) * 2) } .pz .v i { width: calc(var(--u) * 6); height: calc(var(--u) * 6); background: var(--r2); border-radius: 50% } .pz .v i.no { background: #eee3cb30 }
+
+/* cosa vuole Orcus */
+#voglia { position: absolute; inset: 0; display: none; pointer-events: none; text-align: center; text-shadow: 0 0 10px var(--n), 0 0 24px var(--n) }
+#voglia.on { display: block }
+#voglia p { position: absolute; left: 0; right: 0; top: calc(50% - var(--u) * 262); font: italic calc(var(--u) * 28)/1 Fell, serif; animation: entra .4s backwards }
+#voglia h2 { position: absolute; left: 0; right: 0; top: calc(50% - var(--u) * 232); font-size: calc(var(--u) * 78); line-height: 1; letter-spacing: -.03em; color: var(--r2); animation: schianto .42s .22s cubic-bezier(.2, 1.5, .4, 1) backwards }
+#voglia img { position: absolute; left: 50%; top: calc(50% - var(--u) * 10); height: calc(var(--u) * 124); translate: -50% -50%; animation: emerge .8s .3s cubic-bezier(.2, 1, .3, 1) backwards; filter: drop-shadow(0 0 calc(var(--u) * 16) #e2423f) }
+@keyframes entra { from { opacity: 0; transform: translateY(calc(var(--u) * 14)) } }
+@keyframes schianto { from { opacity: 0; transform: scale(2.3) } }
+@keyframes emerge { from { opacity: 0; transform: translateY(calc(var(--u) * 90)) scale(.3) } }
+
+/* le carte che si scoprono */
+#svela { position: absolute; inset: 0; display: none; pointer-events: none; text-align: center; background: linear-gradient(#08060600, #080606d9 32%, #080606f2 52%, #080606 100%) }
+#svela.on { display: block; animation: entra2 .25s } @keyframes entra2 { from { opacity: 0 } }
+#svela .c { position: absolute; left: 0; right: 0; top: calc(50% - var(--u) * 62); display: flex; justify-content: center; gap: calc(var(--u) * 12); perspective: calc(var(--u) * 700) }
+.gira { position: relative; width: calc(var(--u) * 98); height: calc(var(--u) * 148); transform-style: preserve-3d; transition: transform .42s cubic-bezier(.4, 0, .2, 1) }
+.gira.on { transform: rotateY(180deg) }
+.gira > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.gira .die { background: url("img/dorso.webp?v=1") center/100% 100% }
+.gira .dav { background: url("img/carta.webp?v=1") center/100% 100%; display: grid; place-items: center; transform: rotateY(180deg) }
+.gira .dav img { max-width: 76%; max-height: 62% }
+.gira .dav::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .2s .34s }
+.gira.on .falsa::after { opacity: 1; background: linear-gradient(to top right, #0000 calc(50% - var(--u) * 3), var(--r) calc(50% - var(--u) * 2.500), var(--r) calc(50% + var(--u) * 2.500), #0000 calc(50% + var(--u) * 3)), linear-gradient(to bottom right, #0000 calc(50% - var(--u) * 3), var(--r) calc(50% - var(--u) * 2.500), var(--r) calc(50% + var(--u) * 2.500), #0000 calc(50% + var(--u) * 3)) }
+#svela h2 { position: absolute; left: 0; right: 0; top: calc(50% + var(--u) * 112); font-size: calc(var(--u) * 56); font-style: italic; line-height: 1; letter-spacing: -.02em; opacity: 0 }
+#svela h2.on { opacity: 1; animation: schianto .32s cubic-bezier(.2, 1.5, .4, 1) }
+#svela p { position: absolute; left: calc(var(--u) * 24); right: calc(var(--u) * 24); top: calc(50% + var(--u) * 178); font-size: calc(var(--u) * 23); opacity: 0; transition: opacity .3s } #svela p.on { opacity: 1 }
+
+/* il grido */
+#grido { position: absolute; inset: 0; display: none; place-items: center; pointer-events: none; z-index: 12 }
+#grido.on { display: grid }
+#grido div { position: relative; width: 130%; margin: 0 -15%; padding: calc(var(--u) * 16) 0 calc(var(--u) * 20); background: var(--r); color: #fff6e6; rotate: -7deg; text-align: center; font: italic 900 calc(var(--u) * 74)/.95 Bod, serif; letter-spacing: -.035em; animation: fascia .2s cubic-bezier(.1, 1.2, .3, 1) }
+#grido div small { display: block; font: italic calc(var(--u) * 24)/1 Fell, serif; letter-spacing: 0; margin-bottom: calc(var(--u) * 4) }
+#grido.neutro div { background: var(--o); color: #14100e; font-size: calc(var(--u) * 45); padding: calc(var(--u) * 20) 0 calc(var(--u) * 25) }
+#grido.esce div { animation: esce .16s forwards }
+@keyframes fascia { from { transform: translateX(-110%) } } @keyframes esce { to { transform: translateX(110%) } }
+
+/* la fossa: scegli una zanna */
+#fossa { position: absolute; inset: 0; text-align: center; text-shadow: 0 0 8px var(--n), 0 0 20px var(--n) }
+#fossa .ti { position: absolute; left: calc(var(--u) * 16); right: calc(var(--u) * 16); top: calc(50% - var(--u) * 312); pointer-events: none }
+#fossa h2 { font-size: calc(var(--u) * 42); line-height: 1; letter-spacing: -.02em; font-style: italic }
+#fossa .ti p { font-size: calc(var(--u) * 22); margin-top: calc(var(--u) * 8); color: var(--o) }
+#fossa .sotto { position: absolute; left: calc(var(--u) * 20); right: calc(var(--u) * 20); bottom: calc(var(--giu) + var(--u) * 54); font-size: calc(var(--u) * 21); color: var(--o2); pointer-events: none }
+#fossa button { position: absolute; border-radius: 45%; padding: 0 }
+#fossa button::after { content: ""; position: absolute; inset: 0; border-radius: 45%; box-shadow: 0 0 0 calc(var(--u) * 2) #e2423f00; transition: box-shadow .15s }
+#fossa.scegli button::after { animation: invita 1.7s infinite } #fossa button:active::after { box-shadow: 0 0 0 calc(var(--u) * 3) #e2423f; animation: none }
+@keyframes invita { 50% { box-shadow: 0 0 0 calc(var(--u) * 2) #eee3cb66 } }
+#fossa .esito { position: absolute; left: 0; right: 0; top: calc(50% + var(--u) * 196); font: italic 900 calc(var(--u) * 54)/1 Bod, serif; letter-spacing: -.02em; animation: schianto .3s cubic-bezier(.2, 1.5, .4, 1); pointer-events: none }
+
+/* Virgilio */
+#virgilio { position: absolute; left: calc(var(--u) * 14); right: calc(var(--u) * 14); display: none; z-index: 14; pointer-events: none; justify-content: center }
+#virgilio.on { display: flex; animation: entra .3s }
+#virgilio div { max-width: calc(var(--u) * 372); background: var(--o); color: #14100e; padding: calc(var(--u) * 11) calc(var(--u) * 15) calc(var(--u) * 12); font-size: calc(var(--u) * 21); line-height: 1.16; text-align: center; box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 22) #000c }
+#virgilio b { display: block; font: italic calc(var(--u) * 15.500)/1 Fell, serif; color: var(--r); margin-bottom: calc(var(--u) * 4) }
+
+/* schermate */
+.sch { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; padding: calc(var(--su) + var(--u) * 18) calc(var(--u) * 24) calc(var(--giu) + var(--u) * 20); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; z-index: 5 }
+.sch::-webkit-scrollbar { display: none }
+.sch.on { display: flex }
+.col { width: 100%; max-width: calc(var(--u) * 400) }
+#casa { justify-content: space-between; overflow: hidden }
+#casa h1 { font-size: calc(var(--u) * 99); line-height: .86; letter-spacing: -.04em; white-space: nowrap; margin-left: calc(var(--u) * -20); margin-right: calc(var(--u) * -20); text-align: center; text-shadow: 0 0 30px var(--n); margin-top: calc(var(--u) * 24); animation: titolo 1.5s cubic-bezier(.2, .8, .2, 1) backwards }
+@keyframes titolo { from { opacity: 0; letter-spacing: .12em } }
+#casa .motto { text-align: center; font-size: calc(var(--u) * 22); font-style: italic; color: var(--o); margin-top: calc(var(--u) * 10); text-shadow: 0 0 10px var(--n), 0 0 10px var(--n) }
+#casa .giu { display: flex; flex-direction: column; gap: calc(var(--u) * 11) }
+#casa .riga { display: flex; justify-content: center; gap: calc(var(--u) * 8); flex-wrap: nowrap }
+.link { min-height: 42px; padding: calc(var(--u) * 12) calc(var(--u) * 10); font-size: calc(var(--u) * 19); color: var(--o2); text-shadow: 0 0 8px var(--n), 0 0 8px var(--n); white-space: nowrap }
+.link:active { color: var(--o) }
+
+/* la presentazione di uno sfidante, i cerchi, la fine */
+#carta { justify-content: flex-end; text-align: center; background: linear-gradient(#080606e6, #08060600 calc(var(--su) + var(--u) * 96)) } #carta .col { position: relative } #carta .col::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: calc(var(--u) * -70); bottom: calc(var(--u) * -40); background: linear-gradient(#08060600, #080606d0 calc(var(--u) * 92), #080606 calc(var(--u) * 190)); z-index: -1 }
+#carta .cerchio { position: absolute; top: calc(var(--su) + var(--u) * 16); left: 0; right: 0; font-size: calc(var(--u) * 19); color: var(--o2); text-shadow: 0 0 8px var(--n), 0 0 8px var(--n) }
+#carta h1 { font-size: calc(var(--u) * 66); line-height: .95; letter-spacing: -.035em; animation: schianto .5s cubic-bezier(.2, 1.3, .4, 1) }
+#carta h1.lungo { font-size: calc(var(--u) * 56) }
+#carta .verso { font: italic calc(var(--u) * 27)/1.18 Fell, serif; margin: calc(var(--u) * 14) 0 calc(var(--u) * 4); animation: entra .6s .45s backwards }
+#carta .fonte { font-size: calc(var(--u) * 16); color: var(--o3); animation: entra .6s .6s backwards }
+#carta .dove { font: 900 calc(var(--u) * 27)/1.1 Bod, serif; color: var(--r2); margin: calc(var(--u) * 16) 0 calc(var(--u) * 20); animation: entra .5s 1s backwards }
+#carta .b { width: 100% }
+.nov { background: var(--o); color: #14100e; padding: calc(var(--u) * 14) calc(var(--u) * 16) calc(var(--u) * 15); margin-bottom: calc(var(--u) * 14); display: flex; gap: calc(var(--u) * 14); align-items: center; text-align: left; animation: entra .5s 1.3s backwards; line-height: 1.15 }
+.nov b { display: block; font: 900 calc(var(--u) * 23)/1.05 Bod, serif; color: var(--r); margin-bottom: calc(var(--u) * 3) } .nov img { width: calc(var(--u) * 58); flex: none }
+
+#finale { justify-content: center; gap: calc(var(--u) * 13); text-align: center; background: linear-gradient(#08060600 12%, #080606a8 40%, #080606f0 62%) } #finale h1, #finale p { text-shadow: 0 0 8px var(--n), 0 0 22px var(--n) }
+#finale h1 { font-size: calc(var(--u) * 63); line-height: .95; letter-spacing: -.035em; font-style: italic }
+#finale h1.verso { font-size: calc(var(--u) * 46); line-height: 1.04 } #finale .grandi { display: flex; justify-content: center; gap: calc(var(--u) * 16); margin: calc(var(--u) * 6) 0 } #finale .grandi .dito { width: calc(var(--u) * 24); height: calc(var(--u) * 96) }
+#finale .conti { display: flex; justify-content: center; gap: calc(var(--u) * 22); font-size: calc(var(--u) * 18); color: var(--o2); line-height: 1.1 } #finale .conti b { display: block; font: 900 calc(var(--u) * 36)/1 Bod, serif; color: var(--o) }
+#finale .b { width: 100% }
+
+.cerchi { display: flex; flex-direction: column; gap: calc(var(--u) * 9); width: 100% }
+.cer { display: grid; grid-template-columns: calc(var(--u) * 62) 1fr auto; align-items: center; gap: calc(var(--u) * 12); width: 100%; min-height: calc(var(--u) * 78); padding: calc(var(--u) * 8) calc(var(--u) * 14); border: calc(var(--u) * 1.500) solid #eee3cb55; text-align: left; background: #080606b0 }
+.cer > b { font: 900 calc(var(--u) * 38)/1 Bod, serif; text-align: center; color: var(--r2) } .cer span { line-height: 1.12 } .cer span small { display: block; font-size: calc(var(--u) * 17); color: var(--o2); margin-top: calc(var(--u) * 2) } .cer:disabled { opacity: .38 } .cer:active { background: #2a0d10 }
+.cer .d { display: flex; gap: calc(var(--u) * 3) } .cer .d i { width: calc(var(--u) * 7); height: calc(var(--u) * 31); background: url("img/dito.webp?v=1") center/contain no-repeat } .cer .d i.no { opacity: .2 }
+
+/* foglio che sale dal basso */
+#velo { position: absolute; inset: 0; display: none; align-items: flex-end; justify-content: center; background: #080606c9; z-index: 30 }
+#velo.on { display: flex }
+#velo > div { width: 100%; max-width: calc(var(--u) * 470); max-height: 92%; overflow-y: auto; scrollbar-width: none; background: #120d0c; border-top: calc(var(--u) * 2) solid var(--o); padding: calc(var(--u) * 22) calc(var(--u) * 20) calc(var(--giu) + var(--u) * 20); display: flex; flex-direction: column; gap: calc(var(--u) * 13); animation: sale .26s cubic-bezier(.2, .9, .3, 1) }
+@keyframes sale { from { transform: translateY(60%); opacity: 0 } }
+#velo h2 { font-size: calc(var(--u) * 36); line-height: 1; letter-spacing: -.02em } #velo p { font-size: calc(var(--u) * 20.500) } #velo p.cred { font-size: calc(var(--u) * 15.500); color: var(--o3); text-align: center } #velo .b { flex: none } #velo .due .b { flex: 1 1 auto }
+.passi { display: flex; flex-direction: column; gap: calc(var(--u) * 13) } .passi div { display: grid; grid-template-columns: calc(var(--u) * 58) 1fr; gap: calc(var(--u) * 14); align-items: center; line-height: 1.18 } .passi img { max-width: calc(var(--u) * 58); max-height: calc(var(--u) * 58); margin: auto }
+input { font: 900 calc(var(--u) * 26)/1 Bod, serif; color: var(--o); background: none; border: 0; border-bottom: calc(var(--u) * 2) solid var(--o); border-radius: 0; padding: calc(var(--u) * 10) calc(var(--u) * 2); width: 100%; outline: 0; -webkit-user-select: text; user-select: text } input::placeholder { color: var(--o3) }
+.facce { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 8) } .facce button { font-size: calc(var(--u) * 16); line-height: 1; opacity: .8 } .facce img { width: 100%; border: calc(var(--u) * 2) solid #0000; margin-bottom: calc(var(--u) * 5) } .facce .on { opacity: 1 } .facce .on img { border-color: var(--r2) } .facce button:disabled { opacity: .22 }
+
+#avviso { position: absolute; left: 50%; translate: -50% 0; bottom: calc(var(--giu) + var(--u) * 116); max-width: calc(100% - var(--u) * 40); padding: calc(var(--u) * 10) calc(var(--u) * 16); background: var(--o); color: #14100e; font-size: calc(var(--u) * 19); text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40 }
+#avviso.on { opacity: 1 }
+#sangue { position: absolute; inset: 0; pointer-events: none; z-index: 13; overflow: hidden } #sangue img { position: absolute; width: calc(var(--u) * 420); translate: -50% -50%; animation: macchia 2.4s cubic-bezier(.1, 1, .2, 1) both }
+@keyframes macchia { 0% { transform: scale(.1); opacity: 1 } 12% { transform: scale(1) } 62% { opacity: 1 } 100% { transform: scale(1.04) translateY(calc(var(--u) * 26)); opacity: 0 } }
+#carica { position: absolute; inset: 0; background: var(--n); display: grid; place-content: center; justify-items: center; gap: calc(var(--u) * 16); z-index: 50; transition: opacity .5s } #carica b { font: 900 calc(var(--u) * 54)/1 Bod, serif; letter-spacing: -.03em } #carica i { width: calc(var(--u) * 150); height: 2px; background: #eee3cb30; position: relative } #carica i::after { content: ""; position: absolute; inset: 0; background: var(--r2); transform-origin: left; transform: scaleX(var(--c, 0)); transition: transform .3s } #carica.via { opacity: 0; pointer-events: none }
+
+/* la sala d'attesa */
+#sala { gap: calc(var(--u) * 13); background: linear-gradient(#080606b0, #080606e8 40%) } #sala h2 { font-size: calc(var(--u) * 40); line-height: 1; letter-spacing: -.02em; text-align: center }
+.invito { display: grid; grid-template-columns: calc(var(--u) * 122) 1fr; gap: calc(var(--u) * 14); width: 100%; align-items: center } .invito img { width: 100%; image-rendering: pixelated } .invito > div { display: flex; flex-direction: column; gap: calc(var(--u) * 8) } .invito p { font-size: calc(var(--u) * 18); line-height: 1.15 } .invito .b { min-height: calc(var(--u) * 48); font-size: calc(var(--u) * 20) }
+.led { display: inline-block; width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: 50%; background: #d8c48c; margin-right: calc(var(--u) * 7) } .led.no { background: var(--r2) }
+.posti { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 8); width: 100% } .posti > * { display: grid; grid-template-columns: calc(var(--u) * 48) 1fr; gap: calc(var(--u) * 9); align-items: center; text-align: left; border: calc(var(--u) * 1.300) solid #eee3cb40; background: #080606b0; min-height: calc(var(--u) * 58); padding: calc(var(--u) * 4); min-width: 0 } .posti img { width: 100% } .posti span { font: 900 calc(var(--u) * 19)/1.05 Bod, serif; min-width: 0; overflow: hidden } .posti span.l { font-size: calc(var(--u) * 15.500) } .posti small { display: block; font: calc(var(--u) * 15.500)/1.1 Fell, serif; color: var(--o2) } .posti .io { border-color: var(--r2) } .posti .vuoto { grid-template-columns: 1fr; text-align: center; border-style: dashed; color: var(--o2) }
+.scelte { display: flex; align-items: center; gap: calc(var(--u) * 8); width: 100% } .scelte > span { flex: 1; line-height: 1.1 } .scelte small { display: block; font-size: calc(var(--u) * 16); color: var(--o2) } .scelte button { width: calc(var(--u) * 50); height: calc(var(--u) * 50); border: calc(var(--u) * 1.500) solid #eee3cb66; font: 900 calc(var(--u) * 24)/1 Bod, serif } .scelte .on { background: var(--o); color: #14100e }
+.leva { width: 100%; display: flex; align-items: center; gap: calc(var(--u) * 12); text-align: left; min-height: calc(var(--u) * 52); line-height: 1.1 } .leva i { width: calc(var(--u) * 50); height: calc(var(--u) * 28); border: calc(var(--u) * 1.500) solid var(--o2); position: relative; flex: none } .leva i::after { content: ""; position: absolute; top: calc(var(--u) * 3); bottom: calc(var(--u) * 3); left: calc(var(--u) * 3); width: calc(var(--u) * 19); background: var(--o2); transition: transform .15s } .leva.on i { border-color: var(--r2) } .leva.on i::after { background: var(--r2); transform: translateX(calc(var(--u) * 21)) } .leva small { display: block; font-size: calc(var(--u) * 16); color: var(--o2) }
+.podio { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: calc(var(--u) * 10); align-items: end; width: 100% } .podio img { width: 100%; border: calc(var(--u) * 2) solid var(--o3) } .podio .p1 img { border-color: var(--r2) } .podio b { display: block; font: 900 calc(var(--u) * 20)/1.1 Bod, serif; margin-top: calc(var(--u) * 6) } .podio em { font-size: calc(var(--u) * 18); color: var(--o2) }
+.due { display: flex; gap: calc(var(--u) * 10); width: 100% } .due > * { flex: 1 }
+.chi { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 78), 1fr)); gap: calc(var(--u) * 10); width: 100% } .chi button { font: 900 calc(var(--u) * 18)/1.1 Bod, serif } .chi img { width: 100%; border: calc(var(--u) * 2) solid #eee3cb66; margin-bottom: calc(var(--u) * 5) } .chi button:active img { border-color: var(--r2) }
+#gira { display: none; position: absolute; inset: 0; background: var(--n); z-index: 60; place-content: center; text-align: center; padding: 30px; font-size: 24px }
+@media (orientation: landscape) and (max-height: 460px) { #gira { display: grid } }
+@media (prefers-reduced-motion: reduce) { .b.batte, #fossa.scegli button::after { animation: none } }
+
+/* la partita tra amici */
+#tasti .b.s { font: italic 900 calc(var(--u) * 21)/1.05 Bod, serif; padding: calc(var(--u) * 4) } #tasti .fuori { flex: 1; align-self: center; text-align: center; color: var(--o2); font-size: calc(var(--u) * 21) }
+#fossa.aspetta button { pointer-events: none; opacity: .5 }
+.pz.via img { filter: grayscale(1) brightness(.5) } .pz.fa { animation: fa .5s } @keyframes fa { 20%, 60% { transform: translateX(calc(var(--u) * -4)) rotate(-4deg) } 40%, 80% { transform: translateX(calc(var(--u) * 4)) rotate(4deg) } }
+.fumo { position: absolute; z-index: 15; background: var(--o); color: #14100e; font: italic 900 calc(var(--u) * 19)/1 Bod, serif; padding: calc(var(--u) * 7) calc(var(--u) * 11) calc(var(--u) * 8); white-space: nowrap; pointer-events: none; animation: fumo 1.7s forwards } @keyframes fumo { 0% { transform: scale(.4); opacity: 0 } 9% { transform: scale(1.08); opacity: 1 } 16% { transform: none } 82% { opacity: 1 } 100% { opacity: 0 } }
+#voglia .sorpresa { position: absolute; left: 50%; transform: translateX(-50%); width: calc(var(--u) * 340); max-width: calc(100% - var(--u) * 28); bottom: calc(var(--giu) + var(--u) * 46); background: var(--o); color: #14100e; padding: calc(var(--u) * 13) calc(var(--u) * 16) calc(var(--u) * 14); font-size: calc(var(--u) * 20); line-height: 1.15; text-shadow: none; animation: entra2 .3s .55s backwards } #voglia .sorpresa b { display: block; font: 900 calc(var(--u) * 26)/1.1 Bod, serif; color: var(--r); margin-bottom: calc(var(--u) * 3) }
+.posti .assente img { filter: grayscale(1) brightness(.5) } #sala .parte { text-align: center; margin: auto 0 0 } #sala .breve { width: 100%; margin: auto 0 } #sala.fitta { gap: calc(var(--u) * 8) } #sala.fitta .posti > * { min-height: calc(var(--u) * 46); grid-template-columns: calc(var(--u) * 37) 1fr } #sala.fitta .posti .vuoto { grid-template-columns: 1fr } #sala.fitta .invito { grid-template-columns: calc(var(--u) * 104) 1fr } #sala.fitta h2 { font-size: calc(var(--u) * 30) } #sala.fitta .breve { gap: calc(var(--u) * 6); font-size: calc(var(--u) * 17) } #sala.fitta .breve img { max-height: calc(var(--u) * 40) }
+#sala > * { max-width: calc(var(--u) * 420); flex: none }
+#finale .col { display: flex; flex-direction: column; gap: calc(var(--u) * 12) } #finale .due .b { min-height: calc(var(--u) * 54); font-size: calc(var(--u) * 21) }
+.ordine { display: flex; justify-content: center; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 12) } .ordine span { display: flex; flex-direction: column; align-items: center; font: 900 calc(var(--u) * 16)/1.1 Bod, serif; min-width: calc(var(--u) * 46) } .ordine img { width: calc(var(--u) * 42); border: calc(var(--u) * 1.500) solid #eee3cb55; margin-bottom: calc(var(--u) * 3) } .ordine i { font: italic calc(var(--u) * 15)/1 Fell, serif; color: var(--o2) }
+.premi { display: flex; flex-direction: column; gap: calc(var(--u) * 5); text-align: left; border-top: calc(var(--u) * 1.300) solid #eee3cb55; border-bottom: calc(var(--u) * 1.300) solid #eee3cb55; padding: calc(var(--u) * 9) calc(var(--u) * 4) } .premi div { display: grid; grid-template-columns: calc(var(--u) * 112) 1fr; gap: calc(var(--u) * 10); align-items: center; line-height: 1.08 } .premi b { font: 900 calc(var(--u) * 20)/1.05 Bod, serif; color: var(--r2); overflow: hidden } .premi small { display: block; font-size: calc(var(--u) * 16); color: var(--o2) } .serata { font-size: calc(var(--u) * 18) }
+
+.senzaGl #fossa button::after { box-shadow: 0 0 0 calc(var(--u) * 3) #eee3cb !important; animation: none !important }
+
+/* telefono sdraiato: il gioco si tiene in piedi */
+#gira { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 14px; background: var(--n); z-index: 60; text-align: center; font-size: 21px; padding: 20px } #gira b { font: 900 40px/1 Bod, serif }
+@media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { #gira { display: grid } }
+@media (prefers-reduced-motion: reduce) { .b.batte, #fossa.scegli button::after { animation: none } }
