@@ -1,2 +1,2 @@
-V.coda = Suoni.coda = '?v=2';
+V.coda = Suoni.coda = '?v=3';
 G.avvia();

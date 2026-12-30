@@ -1,8 +1,8 @@
 /* ORCUS. Tre inchiostri: nero, osso, sangue. Bodoni per gridare, Fell per raccontare. */
-@font-face { font-family: Bod; font-weight: 900; src: url("bodoni.woff2?v=2") format("woff2"); font-display: block }
-@font-face { font-family: Bod; font-weight: 900; font-style: italic; src: url("bodoni-corsivo.woff2?v=2") format("woff2"); font-display: block }
-@font-face { font-family: Fell; src: url("fell.woff2?v=2") format("woff2"); font-display: block }
-@font-face { font-family: Fell; font-style: italic; src: url("fell-corsivo.woff2?v=2") format("woff2"); font-display: block }
+@font-face { font-family: Bod; font-weight: 900; src: url("bodoni.woff2?v=3") format("woff2"); font-display: block }
+@font-face { font-family: Bod; font-weight: 900; font-style: italic; src: url("bodoni-corsivo.woff2?v=3") format("woff2"); font-display: block }
+@font-face { font-family: Fell; src: url("fell.woff2?v=3") format("woff2"); font-display: block }
+@font-face { font-family: Fell; font-style: italic; src: url("fell-corsivo.woff2?v=3") format("woff2"); font-display: block }
 :root { --n: #080606; --o: #eee3cb; --o2: #b9ae98; --o3: #7d7466; --r: #b81d26; --r2: #e2423f; --u: 1px; --su: env(safe-area-inset-top, 0px); --giu: env(safe-area-inset-bottom, 0px) }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent }
 html, body { height: 100%; background: var(--n); overscroll-behavior: none; overflow: hidden }
@@ -32,7 +32,7 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 #alto button { pointer-events: auto; width: calc(var(--u) * 46); height: calc(var(--u) * 46); display: grid; place-items: center; color: var(--o2) }
 #alto svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); display: block }
 #dita { display: flex; gap: calc(var(--u) * 5); align-items: center; min-width: calc(var(--u) * 46); justify-content: flex-end; padding-right: calc(var(--u) * 6) }
-.dito { width: calc(var(--u) * 9); height: calc(var(--u) * 39); background: url("img/dito.webp?v=2") center/contain no-repeat; transition: opacity .5s, transform .5s, filter .5s }
+.dito { width: calc(var(--u) * 9); height: calc(var(--u) * 39); background: url("img/dito.webp?v=3") center/contain no-repeat; transition: opacity .5s, transform .5s, filter .5s }
 .dito.no { opacity: .22; filter: brightness(.5); transform: translateY(calc(var(--u) * 5)) rotate(14deg) }
 .dito.via { animation: via .9s forwards }
 @keyframes via { 0% { transform: scale(1.7); filter: sepia(1) saturate(9) hue-rotate(-42deg) } 100% { transform: translateY(calc(var(--u) * 5)) rotate(14deg); opacity: .22; filter: brightness(.5) } }
@@ -49,7 +49,7 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 #lui .dorsi i { width: calc(var(--u) * 9); height: calc(var(--u) * 14); background: var(--o2); box-shadow: 0 0 0 1px var(--n) }
 #lui .dorsi i.no { opacity: .22 }
 #lui .vite { display: flex; gap: calc(var(--u) * 3) }
-#lui .vite i { width: calc(var(--u) * 6); height: calc(var(--u) * 26); background: url("img/dito.webp?v=2") center/contain no-repeat }
+#lui .vite i { width: calc(var(--u) * 6); height: calc(var(--u) * 26); background: url("img/dito.webp?v=3") center/contain no-repeat }
 #lui .vite i.no { opacity: .2 }
 #lui em { font-size: calc(var(--u) * 19) }
 #lui em.s { color: var(--r2) }
@@ -62,7 +62,7 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 #mezzo .q { font-size: calc(var(--u) * 20); color: var(--o2); margin-top: calc(var(--u) * 5) }
 @keyframes dice { from { transform: scale(.6) translateY(calc(var(--u) * 12)); opacity: 0 } }
 #date { position: absolute; left: 0; right: 0; bottom: calc(var(--giu) + var(--u) * 226); height: calc(var(--u) * 66); display: flex; justify-content: center; gap: calc(var(--u) * 5); pointer-events: none }
-#date i { width: calc(var(--u) * 44); height: 100%; background: url("img/dorso.webp?v=2") center/100% 100%; animation: data .34s cubic-bezier(.2, .9, .3, 1) backwards; filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 5) #000) }
+#date i { width: calc(var(--u) * 44); height: 100%; background: url("img/dorso.webp?v=3") center/100% 100%; animation: data .34s cubic-bezier(.2, .9, .3, 1) backwards; filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 5) #000) }
 #date i:nth-child(2) { animation-delay: .07s } #date i:nth-child(3) { animation-delay: .14s }
 #date i:nth-child(odd) { rotate: -3deg } #date i:nth-child(even) { rotate: 4deg }
 #date.su i { animation-name: dataSu }
@@ -70,7 +70,7 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 @keyframes dataSu { from { transform: translateY(calc(var(--u) * 130)) scale(1.4) rotate(-20deg); opacity: 0 } }
 
 #mano { position: absolute; left: 0; right: 0; bottom: calc(var(--giu) + var(--u) * 110); height: calc(var(--u) * 102); display: flex; justify-content: center; gap: calc(var(--u) * 6) }
-.k { position: relative; width: calc(var(--u) * 67); height: calc(var(--u) * 101); background: url("img/carta.webp?v=2") center/100% 100%; display: grid; place-items: center; transition: transform .16s cubic-bezier(.2, 1.4, .4, 1), filter .25s; filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 4) #000a); flex: none }
+.k { position: relative; width: calc(var(--u) * 67); height: calc(var(--u) * 101); background: url("img/carta.webp?v=3") center/100% 100%; display: grid; place-items: center; transition: transform .16s cubic-bezier(.2, 1.4, .4, 1), filter .25s; filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 4) #000a); flex: none }
 .k img { max-width: calc(var(--u) * 51); max-height: calc(var(--u) * 60) }
 .k.no { filter: brightness(.46) }
 .k.su { transform: translateY(calc(var(--u) * -22)); filter: drop-shadow(0 0 0 var(--r2)) drop-shadow(0 calc(var(--u) * 8) calc(var(--u) * 9) #000) }
@@ -112,8 +112,8 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 .gira { position: relative; width: calc(var(--u) * 98); height: calc(var(--u) * 148); transform-style: preserve-3d; transition: transform .42s cubic-bezier(.4, 0, .2, 1) }
 .gira.on { transform: rotateY(180deg) }
 .gira > * { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
-.gira .die { background: url("img/dorso.webp?v=2") center/100% 100% }
-.gira .dav { background: url("img/carta.webp?v=2") center/100% 100%; display: grid; place-items: center; transform: rotateY(180deg) }
+.gira .die { background: url("img/dorso.webp?v=3") center/100% 100% }
+.gira .dav { background: url("img/carta.webp?v=3") center/100% 100%; display: grid; place-items: center; transform: rotateY(180deg) }
 .gira .dav img { max-width: 76%; max-height: 62% }
 .gira .dav::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .2s .34s }
 .gira.on .falsa::after { opacity: 1; background: linear-gradient(to top right, #0000 calc(50% - var(--u) * 3), var(--r) calc(50% - var(--u) * 2.500), var(--r) calc(50% + var(--u) * 2.500), #0000 calc(50% + var(--u) * 3)), linear-gradient(to bottom right, #0000 calc(50% - var(--u) * 3), var(--r) calc(50% - var(--u) * 2.500), var(--r) calc(50% + var(--u) * 2.500), #0000 calc(50% + var(--u) * 3)) }
@@ -183,7 +183,7 @@ img { display: block; -webkit-user-drag: none; pointer-events: none }
 .cerchi { display: flex; flex-direction: column; gap: calc(var(--u) * 9); width: 100% }
 .cer { display: grid; grid-template-columns: calc(var(--u) * 62) 1fr auto; align-items: center; gap: calc(var(--u) * 12); width: 100%; min-height: calc(var(--u) * 78); padding: calc(var(--u) * 8) calc(var(--u) * 14); border: calc(var(--u) * 1.500) solid #eee3cb55; text-align: left; background: #080606b0 }
 .cer > b { font: 900 calc(var(--u) * 38)/1 Bod, serif; text-align: center; color: var(--r2) } .cer span { line-height: 1.12 } .cer span small { display: block; font-size: calc(var(--u) * 17); color: var(--o2); margin-top: calc(var(--u) * 2) } .cer:disabled { opacity: .38 } .cer:active { background: #2a0d10 }
-.cer .d { display: flex; gap: calc(var(--u) * 3) } .cer .d i { width: calc(var(--u) * 7); height: calc(var(--u) * 31); background: url("img/dito.webp?v=2") center/contain no-repeat } .cer .d i.no { opacity: .2 }
+.cer .d { display: flex; gap: calc(var(--u) * 3) } .cer .d i { width: calc(var(--u) * 7); height: calc(var(--u) * 31); background: url("img/dito.webp?v=3") center/contain no-repeat } .cer .d i.no { opacity: .2 }
 
 /* foglio che sale dal basso */
 #velo { position: absolute; inset: 0; display: none; align-items: flex-end; justify-content: center; background: #080606c9; z-index: 30 }

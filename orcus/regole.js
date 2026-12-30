@@ -63,7 +63,7 @@
 
   const da = (s, g, idx, ora) => {
     const c = idx.map(i => g.c[i]); g.c = g.c.filter((x, i) => !idx.includes(i)); const vera = c.every(x => R.giusta(s, x)); g.dette += c.length; if (!vera) g.st.bugie++; const k = car(g);
-    s.ult = { chi: g.id, n: c.length, c, vera, fine: !g.c.length, tic: !!(g.bot && s.modo === 'solo' && R.caso() < (vera ? k.tic[1] + (s.finte || 0) : k.tic[0] - (s.furbi || 0))) };
+    s.ult = { chi: g.id, n: c.length, c, vera, fine: !g.c.length, tic: !!(g.bot && R.caso() < (s.modo === 'solo' ? (vera ? k.tic[1] + (s.finte || 0) : k.tic[0] - (s.furbi || 0)) : vera ? .18 : .62)) };
     if (s.ult.fine) return svela(s, null, ora);
     s.ok = {}; vai(s, 'dubbio', ora, 0); const l = altri(s, g.id); let um = false; for (const x of l) { if (umano(x)) um = true; else s.pensa[x.id] = ora + c1(...R.T.bot.dubita) + (l.length > 1 ? c1(0, 1600) : 0); } if (um && s.modo === 'amici') s.scade = ora + R.T.um.dubbio;
   };

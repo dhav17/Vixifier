@@ -87,7 +87,7 @@ ${b ? `<div class="scelte"><span>Dita a testa<small>${m ? `circa ${m} minuti` : 
   });
   const disegna = () => {
     if (!P || !dentro) return; if (!chi(io)) { if (P.gioc.length >= R.MAXG) stato('Il tavolo è pieno: ci stanno otto giocatori. Se se ne libera uno, entri tu.'); return; } if (P.fase === 'attesa') return sala(); if (P.fase === 'fine') return T.aperto() ? T.aggiorna(P) : finale(P);
-    if (!T.aperto()) { G.chiudiFoglio(); G.sch(null); G.tavolo(); G.barra(); Suoni.prepara('orcus', ...P.gioc.map(x => x.cre)); Suoni.musica('tavolo'); for (const x of P.gioc) V.prendi(x.cre); T.apri(P, io, { ditaMax: P.ditaIniziali, trema: .55, ritmo: 2300, mossa, fine: finale, gesti, entra: f => Suoni.musica(f === 'dente' || f === 'manda' ? 'capo' : 'tavolo') }); return; } T.aggiorna(P);
+    if (!T.aperto()) { G.chiudiFoglio(); G.sch(null); G.tavolo(); G.barra(); Suoni.prepara('orcus', ...P.gioc.map(x => x.cre)); Suoni.musica('tavolo'); for (const x of P.gioc) V.prendi(x.cre); T.apri(P, io, { ditaMax: P.ditaIniziali, trema: .55, ritmo: 2300, ticMs: 2400, mossa, fine: finale, gesti, entra: f => Suoni.musica(f === 'dente' || f === 'manda' ? 'capo' : 'tavolo') }); return; } T.aggiorna(P);
   };
 
   // ---------- fine partita ----------
