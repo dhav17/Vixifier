@@ -1,61 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Orcus</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>ORCUS: chi mette la mano?</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://mqtt.eclipseprojects.io:443; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Gioco di bugie e carte: da soli, o con gli amici ognuno dal suo telefono.">
-<meta property="og:title" content="Orcus">
-<meta property="og:description" content="Chi mente mette la mano nella Bocca. Tocca per sederti al tavolo.">
+<meta name="description" content="Tieni premuto un dente e spera che non morda. Da 2 a 12, ognuno dal suo telefono: tocca per sederti al tavolo.">
+<meta property="og:title" content="ORCUS: chi mette la mano?">
+<meta property="og:description" content="Tieni premuto un dente e spera che non morda. Da 2 a 12, ognuno dal suo telefono: tocca per sederti al tavolo.">
 <meta property="og:url" content="https://dhav17.github.io/Vixifier/orcus/">
-<meta property="og:image" content="https://dhav17.github.io/Vixifier/orcus/copertina.png">
+<meta property="og:image" content="https://dhav17.github.io/Vixifier/orcus/copertina.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icona.png">
+<link rel="icon" type="image/png" href="icona.png">
 <link rel="apple-touch-icon" href="icona.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080606">
-<link rel="stylesheet" href="stile.css?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050604">
+<link rel="stylesheet" href="stile.css?v=6971f5cd">
 </head>
-<body>
-<div id="palco">
-  <canvas id="tela" aria-hidden="true"></canvas>
-  <main id="tavolo" hidden>
-    <div id="insegna"></div>
-    <div id="fila"></div>
-    <div id="lui"></div>
-    <div id="mezzo" aria-live="polite"></div>
-    <div id="date" aria-hidden="true"></div>
-    <div id="mano"></div>
-    <div id="tasti"></div>
-  </main>
-  <div id="fossa" hidden></div>
-  <div id="voglia" aria-live="polite"></div>
-  <div id="svela" aria-live="polite"></div>
-  <div id="virgilio" role="status"></div>
-  <div id="grido" aria-live="assertive"></div>
-  <header id="alto" hidden></header>
-  <section class="sch" id="casa"></section>
-  <section class="sch" id="carta"></section>
-  <section class="sch" id="sala"></section>
-  <section class="sch" id="finale"></section>
-  <div id="velo"></div>
-  <div id="avviso" role="status"></div>
-  <div id="sangue" aria-hidden="true"></div>
+<body class="menu">
+<div id="gioco">
+  <canvas id="quadro" aria-hidden="true"></canvas>
+  <div id="sotto"></div>
+  <div id="nomi"></div>
+  <div id="sopra"></div>
+  <div id="denti"></div>
+  <button id="rischio" aria-label="La regola del round"></button>
+  <div id="timbro"></div>
+  <div id="voci"></div>
+  <button id="bPausa" aria-label="Pausa"><i></i><i></i></button>
+  <button id="bVoce" aria-label="Provoca"><i></i></button>
+  <button id="mio" aria-label="Il tuo talismano"></button>
+  <button id="bScherzo" class="b tre"></button>
+  <div id="fondo">
+    <div id="miccia"><i></i></div>
+    <div id="dice" role="status" aria-live="polite"></div>
+    <button id="bIo" class="b">La metto io</button>
+    <button id="bNo" class="b due">Lascia stare</button>
+    <button id="bPasso" class="b tre">Passo</button>
+    <button id="bAltra" class="b tre">Nuova partita</button>
+  </div>
+  <div id="borsa"></div>
+  <div id="scheda"></div>
+  <div id="provoca"></div>
+  <section id="menu"></section>
+  <section id="foglio"></section>
   <div id="gira"><b>Gira il telefono</b><span>Orcus si gioca in piedi.</span></div>
-  <div id="carica"><b>ORCUS</b><i></i></div>
+  <div id="tenda"><p><b>ORCUS</b><i></i><span>Si accendono le candele…</span></p></div>
 </div>
-<script src="regole.js?v=3"></script>
-<script src="testi.js?v=3"></script>
-<script src="suoni.js?v=3"></script>
-<script src="vivo.js?v=3"></script>
-<script src="rete.js?v=3"></script>
-<script src="tavolo.js?v=3"></script>
-<script src="gioco.js?v=3"></script>
-<script src="amici.js?v=3"></script>
-<script src="avvio.js?v=3"></script>
+<script src="banco.js?v=c2b28496"></script>
+<script src="suoni.js?v=c82b3470"></script>
+<script src="base.js?v=18abbd24"></script>
+<script src="scena.js?v=15b5ffbf"></script>
+<script src="guardaroba.js?v=c338c836"></script>
+<script src="partita.js?v=0932fd9a"></script>
+<script src="voce.js?v=4df847fb"></script>
+<script src="scherzi.js?v=4a1f0cde"></script>
+<script src="rete.js?v=6ba4978a"></script>
+<script src="amici.js?v=0dfb828a"></script>
+<script src="menu.js?v=6d152f3e"></script>
+<script src="telefono.js?v=65ba6f1f"></script>
+<script src="avvio.js?v=35796de0"></script>
 </body>
 </html>
